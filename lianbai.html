@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>聯邦機電 | 卓越機電整合專家</title>
+    <!-- Google Fonts + 基礎樣式 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免費) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1f2a44;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 自訂色彩 – 科技藍搭配深灰 */
+        :root {
+            --primary-blue: #0a3d62;
+            --primary-electric: #1e88e5;
+            --accent-teal: #0097a7;
+            --light-gray: #f4f7fc;
+            --medium-gray: #eef2f8;
+            --dark-slate: #2c3e66;
+            --gold-accent: #f0b429;
+            --card-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.25s ease;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--primary-blue);
+            margin-bottom: 18px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #4a5b7a;
+            max-width: 720px;
+            margin: 0 auto 50px auto;
+            font-weight: 400;
+        }
+
+        /* 按鈕 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 48px;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-electric);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #0b5a9e;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -10px rgba(30, 136, 229, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary-electric);
+            color: var(--primary-electric);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-electric);
+            color: white;
+        }
+
+        /* 導航欄 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            padding: 14px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-electric);
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 34px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #1e2f44;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-electric);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        /* 英雄區 Hero */
+        .hero {
+            background: linear-gradient(105deg, #f0f6ff 0%, #ffffff 100%);
+            padding-top: 130px;
+            padding-bottom: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--primary-electric);
+            border-bottom: 4px solid var(--gold-accent);
+            display: inline-block;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #3c4a6b;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 14rem;
+            color: var(--primary-electric);
+            opacity: 0.8;
+            filter: drop-shadow(0 12px 18px rgba(0,0,0,0.1));
+        }
+
+        /* 服務項目卡片 */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid #eef2fa;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-electric);
+            box-shadow: 0 25px 35px -12px rgba(30, 136, 229, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-electric);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        /* 專業領域 */
+        .expertise {
+            background: var(--light-gray);
+        }
+
+        .expertise-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .expertise-text {
+            flex: 1;
+        }
+
+        .expertise-text h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-electric);
+        }
+
+        .expertise-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .expertise-list li {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+        }
+
+        .expertise-list li i {
+            color: var(--primary-electric);
+            font-size: 1.2rem;
+            width: 26px;
+        }
+
+        .expertise-img {
+            flex: 0.9;
+            background: #eef3fc;
+            border-radius: 40px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .expertise-img i {
+            font-size: 10rem;
+            color: var(--primary-blue);
+        }
+
+        /* 案場實績 */
+        .portfolio {
+            background: white;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .portfolio-item {
+            background: var(--light-gray);
+            border-radius: 28px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .portfolio-item i {
+            font-size: 2.8rem;
+            color: var(--primary-electric);
+            margin-bottom: 16px;
+        }
+        .portfolio-item h4 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* 聯絡表單區 */
+        .contact {
+            background: linear-gradient(135deg, #eef4ff, #ffffff);
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            background: white;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 30px 45px -20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-info {
+            flex: 1;
+            background: var(--primary-blue);
+            padding: 48px 40px;
+            color: white;
+        }
+
+        .contact-info h3 {
+            font-size: 1.9rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .contact-detail {
+            margin: 36px 0;
+        }
+
+        .contact-detail p {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .contact-detail i {
+            width: 30px;
+            color: var(--gold-accent);
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            flex: 1;
+            padding: 48px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #cfdfed;
+            border-radius: 40px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-electric);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+        }
+
+        .btn-submit {
+            background: var(--primary-electric);
+            color: white;
+            width: 100%;
+            justify-content: center;
+            font-weight: 700;
+            border: none;
+        }
+
+        footer {
+            background: #0a1a2f;
+            color: #b3c2d1;
+            padding: 48px 0 28px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+
+        .footer-links a {
+            color: #cddef5;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-accent);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 28px;
+                gap: 22px;
+                text-align: center;
+                box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+                border-radius: 0 0 24px 24px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-image i {
+                font-size: 10rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .expertise-grid {
+                flex-direction: column;
+            }
+            .contact-wrapper {
+                flex-direction: column;
+            }
+        }
+        @media (max-width: 560px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <a href="#" class="logo">聯邦<span>機電</span></a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="選單">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">首頁</a></li>
+            <li><a href="#services">專業服務</a></li>
+            <li><a href="#expertise">技術優勢</a></li>
+            <li><a href="#portfolio">指標實績</a></li>
+            <li><a href="#contact">聯絡諮詢</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero 主視覺 -->
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <h1>智慧機電整合 <span class="highlight">聯邦守護</span><br>永續運轉的動力核心</h1>
+            <p>從高低壓電力系統、空調監控到自動化工程，聯邦機電提供全方位設計、施工與維護，為廠辦、商辦與基礎設施注入穩定效能。</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-bolt"></i> 立即詢價</a>
+                <a href="#services" class="btn btn-outline"><i class="fas fa-microchip"></i> 探索服務</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-industry"></i>
+        </div>
+    </div>
+</section>
+
+<!-- 服務項目 -->
+<section id="services">
+    <div class="container">
+        <h2 class="section-title">全方位機電工程服務</h2>
+        <p class="section-subtitle">整合電力、空調、節能與自動化，一站式滿足您的設備需求</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-charging-station"></i></div>
+                <h3>高低壓電力系統</h3>
+                <p>配電盤設計、變電站建置、電力監控與改善，確保供電穩定安全。</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-wind"></i></div>
+                <h3>空調與通風工程</h3>
+                <p>中央空調、VRV系統、無塵室空調與節能控制，提升環境舒適度。</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-robot"></i></div>
+                <h3>智慧樓宇控制</h3>
+                <p>BA監控、能源管理系統、自動化整合，達成低碳永續目標。</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+                <h3>維護保養 & 檢測</h3>
+                <p>紅外線熱影像、電力品質分析、年度保養合約，降低突發故障風險。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 技術與優勢區塊 -->
+<section id="expertise" class="expertise">
+    <div class="container">
+        <div class="expertise-grid">
+            <div class="expertise-text">
+                <h3>領先技術．安全第一</h3>
+                <p>聯邦機電擁有甲級電器承裝業、ISO 9001認證，團隊累積超過300+大型案場經驗，從規劃、監造到維運一條龍。</p>
+                <div class="stats">
+                    <div class="stat-item"><div class="stat-number">25+</div><div>年工程實績</div></div>
+                    <div class="stat-item"><div class="stat-number">500+</div><div>專案執行</div></div>
+                    <div class="stat-item"><div class="stat-number">24h</div><div>技術支援</div></div>
+                </div>
+                <ul class="expertise-list">
+                    <li><i class="fas fa-check-circle"></i> 國家級證照技師團隊</li>
+                    <li><i class="fas fa-chart-line"></i> 導入AI預測性維護系統</li>
+                    <li><i class="fas fa-leaf"></i> 綠能與儲能整合方案</li>
+                    <li><i class="fas fa-shield-alt"></i> 投保專業責任險，安心保障</li>
+                </ul>
+            </div>
+            <div class="expertise-img">
+                <i class="fas fa-microchip"></i>
+                <p style="margin-top: 20px; font-weight:500;">智慧機電核心</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 指標實績 -->
+<section id="portfolio" class="portfolio">
+    <div class="container">
+        <h2 class="section-title">標竿實績案例</h2>
+        <p class="section-subtitle">橫跨科技廠房、醫療院所、交通設施，品質備受肯定</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <i class="fas fa-hospital-user"></i>
+                <h4>北部醫學中心</h4>
+                <p>智慧電力監控 & 不斷電系統建置</p>
+            </div>
+            <div class="portfolio-item">
+                <i class="fas fa-university"></i>
+                <h4>國際會議中心</h4>
+                <p>空調節能改造+BA系統升級</p>
+            </div>
+            <div class="portfolio-item">
+                <i class="fas fa-factory"></i>
+                <h4>半導體封測廠</h4>
+                <p>高低壓配電盤更新與諧波改善</p>
+            </div>
+            <div class="portfolio-item">
+                <i class="fas fa-subway"></i>
+                <h4>捷運機電工程</h4>
+                <p>車站環控與通風系統維護</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 聯絡諮詢區塊 -->
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>即刻預約技術顧問</h3>
+                <p>提供免費場勘與節能評估，為您的設施把關。</p>
+                <div class="contact-detail">
+                    <p><i class="fas fa-phone-alt"></i> 02-2506-7788 (代表號)</p>
+                    <p><i class="fas fa-fax"></i> 02-2506-7799</p>
+                    <p><i class="fas fa-envelope"></i> service@federal-mec.com.tw</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 新北市汐止區新台五路一段99號28樓</p>
+                </div>
+                <div><i class="fas fa-clock" style="color:#f0b429;"></i> 週一至週五 08:30-18:00 · 緊急叫修24hr</div>
+            </div>
+            <div class="contact-form">
+                <h3 style="margin-bottom: 20px;">歡迎留下需求</h3>
+                <form id="inquiryForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="公司/姓名 *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="聯絡電話 *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="電子信箱">
+                    </div>
+                    <div class="form-group">
+                        <select id="serviceType">
+                            <option value="">請選擇感興趣的服務</option>
+                            <option>高低壓電力系統</option>
+                            <option>空調通風工程</option>
+                            <option>智慧樓宇控制</option>
+                            <option>維護保養合約</option>
+                            <option>其他節能規劃</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="3" id="message" placeholder="簡述需求或預定場勘時間..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-submit"><i class="fas fa-paper-plane"></i> 送出諮詢</button>
+                    <p id="formFeedback" style="font-size: 0.85rem; margin-top: 14px;"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#home">首頁</a>
+            <a href="#services">服務項目</a>
+            <a href="#expertise">技術優勢</a>
+            <a href="#portfolio">實績案例</a>
+            <a href="#contact">聯絡我們</a>
+        </div>
+        <p>© 2025 聯邦機電工程股份有限公司  |  甲級電器承裝業  |   ISO 9001:2024 驗證合格  |  隱私權政策</p>
+        <div class="copyright">
+            <i class="fas fa-bolt"></i> 聯邦機電 · 動力無限
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 行動選單切換
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinksEl = document.getElementById('navLinks');
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+            navLinksEl.classList.toggle('active');
+        });
+    }
+
+    // 點擊導航連結後關閉選單
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinksEl.classList.contains('active')) navLinksEl.classList.remove('active');
+        });
+    });
+
+    // 表單提交模擬（非後端，友善回饋）
+    const form = document.getElementById('inquiryForm');
+    const feedbackSpan = document.getElementById('formFeedback');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            if (!nameInput.value.trim() || !phoneInput.value.trim()) {
+                feedbackSpan.textContent = '請填寫姓名/公司名稱及聯絡電話，我們將盡快與您聯繫。';
+                feedbackSpan.style.color = '#e67e22';
+                return;
+            }
+            const selectedService = document.getElementById('serviceType').value;
+            let serviceMsg = selectedService ? ` (服務項目:${selectedService})` : '';
+            feedbackSpan.textContent = `感謝 ${nameInput.value.trim()}，聯邦機電專員將於1個工作日內與您聯繫${serviceMsg}。`;
+            feedbackSpan.style.color = '#1e88e5';
+            form.reset();
+            setTimeout(() => {
+                if (feedbackSpan) feedbackSpan.textContent = '';
+            }, 5000);
+        });
+    }
+
+    // 平滑滾動 + 偏移修正
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#" || targetId === "") return;
+            const targetElem = document.querySelector(targetId);
+            if (targetElem) {
+                e.preventDefault();
+                const offset = 80; // 導航高度
+                const elementPosition = targetElem.getBoundingClientRect().top + window.pageYOffset;
+                window.scrollTo({
+                    top: elementPosition - offset,
+                    behavior: "smooth"
+                });
+                history.pushState(null, null, targetId);
+            }
+        });
+    });
+
+    // 滾動時調整導航陰影 (可選)
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('.navbar');
+        if (window.scrollY > 10) {
+            nav.style.boxShadow = "0 6px 20px rgba(0,0,0,0.05)";
+        } else {
+            nav.style.boxShadow = "0 2px 20px rgba(0,0,0,0.02)";
+        }
+    });
+</script>
+</body>
+</html>
